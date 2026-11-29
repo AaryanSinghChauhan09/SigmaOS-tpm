@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-tpm"
+kind = "security"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-tpm"
+license = "GPL-3.0-or-later"
+description = "TPM (Trusted Platform Module) security tools for SigmaOS"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["tpm_security", "hardware_security"]
+depends_on = ["sigmaos-luks"]
+
+[maturity]
+status = "Stable"
+test_evidence = "Manual testing of TPM operations"
+next_milestone = "Add measured boot support"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
