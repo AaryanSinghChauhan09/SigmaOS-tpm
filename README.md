@@ -4,7 +4,7 @@ TPM (Trusted Platform Module) security tools for SigmaOS.
 
 ## Purpose
 
-Provides tools for managing TPM (Trusted Platform Module) hardware security on SigmaOS systems. Inspired by Arch Linux's TPM tools and Omarchy's security features.
+Provides tools for managing TPM (Trusted Platform Module) hardware security on SigmaOS systems. Inspired by Arch Linux's TPM tools and SigmaOS's security features.
 
 ## Features
 
