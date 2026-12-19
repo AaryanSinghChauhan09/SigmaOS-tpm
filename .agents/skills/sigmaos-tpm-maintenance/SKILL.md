@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tpm-maintenance
-description: Maintain SigmaOS-tpm (sigmaos): TPM (Trusted Platform Module) security tools for SigmaOS
+description: "Maintain SigmaOS-tpm (sigmaos): TPM (Trusted Platform Module) security tools for SigmaOS"
 ---
 
 # SigmaOS-tpm Maintenance & Parity Skill
