@@ -1,54 +1,99 @@
 ---
 name: sigmaos-tpm-maintenance
-description: "Maintain SigmaOS-tpm (sigmaos): TPM (Trusted Platform Module) security tools for SigmaOS"
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-tpm.
 ---
 
-# SigmaOS-tpm Maintenance & Parity Skill
+# SigmaOS-tpm — Component Maintenance Skill
 
-Use this skill whenever modifying `SigmaOS-tpm` code, manifests, tests, or documentation.
+Use this skill whenever modifying `SigmaOS-tpm` code, tests, manifests, or documentation.
 
-## 1. Current Component Status (Observed)
+## 1. Component Identity
 
-- **Component:** `SigmaOS-tpm` · **Version:** `1.0.0` · **Category:** `sigmaos` · **Maturity:** `Stable`
-- **Primary Language:** `Shell` · **Source Files:** 2 (108 non-empty LOC) · **Dedicated Test Files:** 1
-- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** N/A
-- **Provides:** `tpm_security`, `hardware_security`
-- **Depends On:** `sigmaos-luks`
-- **Test Evidence:** Manual testing of TPM operations
-- **Next Milestone:** Add measured boot support
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-tpm` |
+| **Kebab** | `tpm` |
+| **Description** | TPM (Trusted Platform Module) security tools for SigmaOS |
+| **Version** | 1.0.0 |
+| **Kind** | security |
+| **Category** | Security |
+| **Language** | unknown |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "tpm_security", "hardware_security" |
+| **Depends on** | "sigmaos-luks" |
 
-## 2. Source of Truth
+## 2. Current Status
 
-- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.
-- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.
-- `tools-sigmaos.sh`: fleet interconnect hook.
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## 3. Domain Rules & Open-Source OS Parity (Security, Sandboxing & Identity)
+## 3. Rules & Guidelines
 
-- **Competitor Parity Benchmarks (Internal Reference Only):** Linux Landlock/seccomp, AppArmor/SELinux, OpenBSD pledge/unveil, FreeBSD Capsicum, KeePassXC/PAM.
-- **SigmaOS Core Mandates:**
-  - **No Demo & No Stub:** ship real, tested code; never leave `todo!()` or dummy outputs.
-  - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.
-  - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.
-  - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets, no stale tags/releases.
-- **Domain-Specific Rules:**
-  - Zero hardcoded secrets, tokens, or default passwords; use environment variables or `SigmaOS-secret-manager`.
-  - Enforce `0700` config directories and `0600` secret/state files on Unix; reject symlinks on sensitive reads/writes.
-  - Fail closed on authentication, permission, TLS/crypto, or policy parsing errors.
-  - Sanitize all untrusted inputs and redact secrets from logs and error messages.
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
 
-## 4. Known Gaps & Competitor Parity Checklist
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
 
-- [ ] Add deterministic negative tests for unauthorized access, malformed tokens, and symlink rejection.
-- [ ] Audit dependencies and GitHub Actions for supply-chain pinning.
-- [ ] Document threat model and security defaults in `wiki/`.
+### 3.2 Component-Specific Rules
 
-## 5. Mandatory Verification Gate
+### Security-Specific Rules
+- **Fail-Closed:** Deny by default; explicit allow-lists only.
+- **Audit Logging:** All security decisions logged to immutable audit trail.
+- **Supply Chain:** Pin GitHub Actions to full commit SHAs; verify dependency provenance.
+- **Key Management:** Hardware-backed key storage where available; never log keys.
 
-Run these checks before committing or marking any change done (never report a check as passing unless run on the final tree):
+### 3.3 Build & Test Commands
 
 ```sh
-bash -n *.sh 2>/dev/null || true
+./tools-sigmaos.sh check
 ```
 
-When `[contract]` (`provides` or `depends_on`) changes, also run `make verify` in `SigmaOS`.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| SELinux / AppArmor | Mandatory access control | SigmaOS-security exists | LSM hooks, CVE auditor | Add CVE vulnerability auditing to CI |
+| GnuPG / OpenSSH | Key management, secret storage | Partial | No SigmaOS-secret-manager integration | Integrate secret manager across all repos |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+./tools-sigmaos.sh check
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-tpm`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-tpm-maintenance/SKILL.md
+Load: skills/sigmaos-tpm-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
