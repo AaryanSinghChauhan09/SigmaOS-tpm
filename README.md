@@ -14,7 +14,8 @@ Provides tools for managing TPM (Trusted Platform Module) hardware security on S
 - **PCR**: Read Platform Configuration Registers
 - **Seal/Unseal**: Encrypt data with TPM
 - **Random**: Generate random numbers from TPM
-- **Attestation**: Remote attestation support
+- **Self-test / lifecycle**: TPM self-test, startup, shutdown
+- **PCR policies**: `--pcr` list and `--policy` file for sealing
 
 ## Usage
 
@@ -45,6 +46,16 @@ sigmaos-tpm random 32
 
 # Show TPM capabilities
 sigmaos-tpm capabilities
+
+# Run TPM self-test
+sigmaos-tpm self-test
+
+# TPM lifecycle
+sigmaos-tpm shutdown
+sigmaos-tpm startup
+
+# Seal bound to PCRs 0-7
+sigmaos-tpm seal --input file.txt --output sealed.bin --pcr 0,1,2,3,4,5,6,7
 ```
 
 ## Security
