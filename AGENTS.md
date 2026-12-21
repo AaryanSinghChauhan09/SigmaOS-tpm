@@ -3,28 +3,25 @@
 SigmaOS component: **SigmaOS-tpm**.
 
 Automated agents working on this component must:
-- Maintain `#![forbid(unsafe_code)]` where applicable (except low-level kernel/MM/driver modules).
-- Keep all code and documentation SigmaOS-native (no foreign distro references).
-- Run `cargo test --offline` (with `--lib` for `#![no_std]` kernel crates) before committing.
+- Maintain bash compatibility (POSIX sh where possible).
+- Keep all code and documentation SigmaOS-native.
+- Follow SOLID, DRY, KISS, YAGNI principles.
+- Run `bash -n sigmaos-tpm` to verify syntax before committing.
 - Keep `COMPONENT.toml`, `README.md` (`## See Also`), and `tools-sigmaos.sh` up to date.
 
 ## Build & Test
 
 ```sh
-cargo build
-cargo test
-cargo clippy
-cargo fmt
+bash -n sigmaos-tpm
+./sigmaos-tpm --help
 ```
 
 ## Rules
 
-- Single `main` branch; feature branches only for work needing tests, merged after tests pass.
-- No `unsafe` code (crate has `#![forbid(unsafe_code)]`).
-- No hardcoded secrets — env vars or secret manager only.
-- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
-- Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
-- Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
+- GPL-3.0-or-later license.
+- No hardcoded secrets — env vars or a secret manager only.
+- Fail-fast errors; secure defaults. Mutating commands require sudo or
+  explicit confirmation; never bypass safety checks.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 
 ## Repository Skill
