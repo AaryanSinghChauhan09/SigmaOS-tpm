@@ -18,8 +18,7 @@ docs = "github-wiki"
 
 [contract]
 provides = ["tpm_security", "hardware_security"]
-depends_on = ["sigmaos-luks"]
-
+depends_on = ["SigmaOS-luks"]
 [maturity]
 status = "Stable"
 test_evidence = "Manual testing of TPM operations"
