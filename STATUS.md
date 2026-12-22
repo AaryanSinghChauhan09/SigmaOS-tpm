@@ -16,7 +16,7 @@
 ## Contract
 
 - Provides:  `tpm_security`, `hardware_security`
-- Depends on:  sigmaos-luks
+- Depends on:  SigmaOS-luks
 - Interconnect hook: `tools-sigmaos.sh`
 
 ## Connection status

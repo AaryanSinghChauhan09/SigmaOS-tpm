@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** tpm_security, hardware_security
-- **Depends on:** sigmaos-luks
+- **Depends on:** SigmaOS-luks
 
 ## What's next
 
