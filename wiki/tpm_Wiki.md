@@ -6,7 +6,7 @@ TPM (Trusted Platform Module) security tools for SigmaOS
 
 SigmaOS-tpm is a SigmaOS component. **Kind:** security · **Category:** sigmaos
 
-**Provides:** `tpm_security` `hardware_security`
+**Provides:** `tpm_security`, `hardware_security`
 
 **Depends on:** `sigmaos-luks`
 
