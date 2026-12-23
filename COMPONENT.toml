@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-tpm"
+name = "SigmaOS-tpm"
 kind = "security"
 version = "1.0.0"
 format = "source"
