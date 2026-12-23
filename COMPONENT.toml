@@ -8,6 +8,7 @@ kind = "security"
 version = "1.0.0"
 format = "source"
 id = "sigmaos-tpm"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "TPM (Trusted Platform Module) security tools for SigmaOS"
 
