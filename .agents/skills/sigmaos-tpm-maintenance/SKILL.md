@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-tpm` code, tests, manifests, or docum
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "tpm_security", "hardware_security" |
-| **Depends on** | "sigmaos-luks" |
+| **Depends on** | "SigmaOS-luks" |
 
 ## 2. Current Status
 
