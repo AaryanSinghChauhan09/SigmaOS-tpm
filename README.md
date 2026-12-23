@@ -71,6 +71,12 @@ sigmaos-tpm seal --input file.txt --output sealed.bin --pcr 0,1,2,3,4,5,6,7
 - tpm2-tools package installed
 - Appropriate kernel modules loaded
 
+## What's next
+
+- Declared next milestone: Add measured boot support
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) — LUKS encryption
